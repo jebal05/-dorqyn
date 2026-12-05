@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+var/
+secrets/
+.env
+*.pyc
+*.sqlite
+*.log
+*.pid
+*.heartbeat
+.DS_Store

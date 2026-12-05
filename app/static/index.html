@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070706">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dorqyn">
+  <title>Dorqyn — plan d'analyse or</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,460;9..144,560&family=Outfit:wght@340;480;560&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="mark">Dorq<span>yn</span></p>
+        <p class="sub">Or · XAUUSD · plan d'analyse</p>
+      </div>
+      <a class="nav" href="/resultats">Résultats</a>
+    </header>
+    <main id="thread" class="thread" aria-live="polite"></main>
+    <footer class="composer">
+      <p class="disclaimer">Outil éducatif. Ceci est un plan d'analyse — une idée de trade à étudier. Aucun gain n'est garanti. Aucun ordre n'est envoyé.</p>
+      <div class="tfs" id="tfs" role="group" aria-label="Unités de temps"></div>
+      <form class="ask" id="form">
+        <label class="sr" for="box">Votre demande</label>
+        <input id="box" name="text" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Donne-moi une entrée sur l'or en M15">
+        <button type="submit" id="send">Voir</button>
+      </form>
+      <button type="button" class="risk" id="riskBtn">Risque 50 € · 2R</button>
+    </footer>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <form class="panel" id="settings">
+      <h2>Risque du plan</h2>
+      <label for="capital">Capital (€), si le risque est en %</label>
+      <input id="capital" inputmode="decimal" placeholder="10 000">
+      <label>Risque</label>
+      <div class="modes" role="group">
+        <button type="button" id="modeEur" aria-pressed="true">Euros</button>
+        <button type="button" id="modePct" aria-pressed="false">% du capital</button>
+      </div>
+      <label for="riskValue">Montant</label>
+      <input id="riskValue" inputmode="decimal" value="50" required>
+      <label for="rMultiple">Objectif, multiple de R</label>
+      <input id="rMultiple" inputmode="decimal" value="2" step="0.5" min="0.5" max="10">
+      <label for="eurusd">Taux EURUSD, pour convertir le lot</label>
+      <input id="eurusd" inputmode="decimal" value="1.087" step="0.001">
+      <button class="save" type="submit">Enregistrer</button>
+    </form>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
